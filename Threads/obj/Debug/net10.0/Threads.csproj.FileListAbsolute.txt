@@ -1,0 +1,15 @@
+C:\Users\mcalchemist\source\repos\Threads\Threads\bin\Debug\net10.0\Threads.exe
+C:\Users\mcalchemist\source\repos\Threads\Threads\bin\Debug\net10.0\Threads.deps.json
+C:\Users\mcalchemist\source\repos\Threads\Threads\bin\Debug\net10.0\Threads.runtimeconfig.json
+C:\Users\mcalchemist\source\repos\Threads\Threads\bin\Debug\net10.0\Threads.dll
+C:\Users\mcalchemist\source\repos\Threads\Threads\bin\Debug\net10.0\Threads.pdb
+C:\Users\mcalchemist\source\repos\Threads\Threads\obj\Debug\net10.0\Threads.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\mcalchemist\source\repos\Threads\Threads\obj\Debug\net10.0\Threads.AssemblyInfoInputs.cache
+C:\Users\mcalchemist\source\repos\Threads\Threads\obj\Debug\net10.0\Threads.AssemblyInfo.cs
+C:\Users\mcalchemist\source\repos\Threads\Threads\obj\Debug\net10.0\Threads.csproj.CoreCompileInputs.cache
+C:\Users\mcalchemist\source\repos\Threads\Threads\obj\Debug\net10.0\Threads.sourcelink.json
+C:\Users\mcalchemist\source\repos\Threads\Threads\obj\Debug\net10.0\Threads.dll
+C:\Users\mcalchemist\source\repos\Threads\Threads\obj\Debug\net10.0\refint\Threads.dll
+C:\Users\mcalchemist\source\repos\Threads\Threads\obj\Debug\net10.0\Threads.pdb
+C:\Users\mcalchemist\source\repos\Threads\Threads\obj\Debug\net10.0\Threads.genruntimeconfig.cache
+C:\Users\mcalchemist\source\repos\Threads\Threads\obj\Debug\net10.0\ref\Threads.dll

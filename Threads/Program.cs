@@ -4,67 +4,80 @@ namespace Threads
 {
     internal class Program
     {
-        static void PrintNumbers(object param)
+        static int[] numbers = new int[10000];
+
+        static int min;
+        static int max;
+        static double average;
+
+        static void FindMin()
         {
-            int[] data = (int[])param;
+            min = numbers.Min();
 
-            int start = data[0];
-            int end = data[1];
+            Console.WriteLine($"Min: {min}");
+        }
 
-            for (int i = start; i <= end; i++)
+        static void FindMax()
+        {
+            max = numbers.Max();
+
+            Console.WriteLine($"Max: {max}");
+        }
+
+        static void FindAverage()
+        {
+            average = numbers.Average();
+
+            Console.WriteLine($"Average: {average}");
+        }
+
+        // Task 5 - save data to file
+
+        static void SaveToFile()
+        {
+            using StreamWriter writer = new("result.txt");
+
+            writer.WriteLine("Numbers:");
+
+            foreach (int number in numbers)
             {
-                Console.WriteLine(i);
-                Thread.Sleep(100);
+                writer.Write(number + " ");
             }
+
+            writer.WriteLine();
+            writer.WriteLine($"Min: {min}");
+            writer.WriteLine($"Max: {max}");
+            writer.WriteLine($"Average: {average}");
         }
 
         static void Main(string[] args)
         {
-            // Task 2 - user sets range
+            Random random = new();
 
-            Console.Write("Start: ");
-            int start = int.Parse(Console.ReadLine());
-
-            Console.Write("End: ");
-            int end = int.Parse(Console.ReadLine());
-
-            int[] range = { start, end };
-
-            // Task 3 - multiple threads
-
-            Console.Write("Threads count: ");
-            int count = int.Parse(Console.ReadLine());
-
-            int part = (end - start + 1) / count;
-
-            Thread[] threads = new Thread[count];
-
-            for (int i = 0; i < count; i++)
+            for (int i = 0; i < numbers.Length; i++)
             {
-                int threadStart = start + i * part;
-
-                int threadEnd;
-
-                if (i == count - 1)
-                {
-                    threadEnd = end;
-                }
-                else
-                {
-                    threadEnd = threadStart + part - 1;
-                }
-
-                int[] data = { threadStart, threadEnd };
-
-                threads[i] = new Thread(PrintNumbers);
-
-                threads[i].Start(data);
+                numbers[i] = random.Next(1, 1000);
             }
 
-            foreach (Thread thread in threads)
-            {
-                thread.Join();
-            }
+            Thread minThread = new(FindMin);
+            Thread maxThread = new(FindMax);
+            Thread avgThread = new(FindAverage);
+
+            minThread.Start();
+            maxThread.Start();
+            avgThread.Start();
+
+            minThread.Join();
+            maxThread.Join();
+            avgThread.Join();
+
+            Thread saveThread = new(SaveToFile);
+
+            saveThread.Start();
+
+            saveThread.Join();
+
+            Console.WriteLine("Data saved to file");
         }
     }
 }
